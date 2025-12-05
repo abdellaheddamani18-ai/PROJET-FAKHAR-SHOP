@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAKHAR - Accueil</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: 0.8 transparent;
+            backdrop-filter: blur(10px);
+           
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            letter-spacing: 0.2em;
+            color: #c19a6b;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.875rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #f59e0b;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: #000;
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            inset: 0;
+            animation: zoomIn 1.5s ease-out forwards;
+        }
+
+        .hero-background::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.5), rgba(0,0,0,1));
+            z-index: 10;
+        }
+
+        .hero-background img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(1.2);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .gold-accent {
+            position: absolute;
+            top: 25%;
+            right: 25%;
+            width: 384px;
+            height: 384px;
+            background: rgba(245, 158, 11, 0.2);
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: 10;
+            animation: fadeInAccent 2s ease-out 0.5s forwards;
+            opacity: 0;
+        }
+ 
+        @keyframes fadeInAccent {
+            to {
+                opacity: 0.3;
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 20;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 8rem 1.5rem;
+            width: 100%;
+        }
+
+        .content-wrapper {
+            max-width: 56rem;
+        }
+
+        .collection-badge {
+            display: inline-block;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            padding: 0.5rem 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+        }
+
+        .collection-badge p {
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            color: #f59e0b;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            line-height: 1;
+            margin-bottom: 2rem;
+            letter-spacing: -0.025em;
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+        }
+
+        .hero-title .italic {
+            font-style: italic;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 42rem;
+            margin-bottom: 3rem;
+            letter-spacing: 0.025em;
+            line-height: 1.75;
+            animation: fadeInUp 1s ease-out 0.7s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            animation: fadeInUp 1s ease-out 0.9s backwards;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 0.875rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #fff;
+            color: #000;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: #f59e0b;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+            z-index: -1;
+        }
+
+        .btn-primary:hover::before {
+            transform: scaleX(1);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            border-color: #f59e0b;
+            color: #f59e0b;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            animation: fadeIn 1s ease-out 1.5s backwards;
+        }
+
+        .scroll-icon {
+            width: 24px;
+            height: 24px;
+            color: rgba(255, 255, 255, 0.4);
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(10px);
+            }
+        }
+
+        /* Footer */
+        .footer {
+            background: #09090b;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 5rem 1.5rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 0.2em;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.75;
+        }
+
+        .footer-links h4 {
+            font-size: 0.875rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #f59e0b;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.75rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #f59e0b;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.875rem;
+        }
+        
+
+        @media (min-width: 640px) {
+            .hero-buttons {
+                flex-direction: row;
+            }
+
+            .hero-title {
+                font-size: 4.5rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .footer-content {
+                grid-template-columns: 2fr 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hero-title {
+                font-size: 6rem;
+            }
+
+            .hero-content {
+                padding: 8rem 3rem;
+            }
+
+            .hero-description {
+                font-size: 1.25rem;
+            }
+        }
+        
+      .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #c19a6b;
+            transition: all 0.3s ease;
+        }   
+           @media (max-width: 768px) {
+            .menu-toggle {
+                /* Affiche le hamburger sur mobile */
+                display: flex;
+            } 
+            
+            /* Styles du menu mobile ajustés */
+            .nav-links {
+                position: fixed;
+                top: 70px; /* Positionnement juste sous l'en-tête */
+                right: -100%; /* Initialement masqué à droite */
+                height: calc(50vh - 70px); /* Prend l'espace restant sous l'en-tête */
+                width: 40%; 
+                max-width: 200px;
+                flex-direction: column;
+                align-items: center;
+                background: 0.8 transparent;
+            backdrop-filter: blur(10px);
+                border-radius: 10%;
+                
+                padding: 30px;
+                gap: 25px; /* Espacement réduit comme demandé */
+                transition: right 0.3s ease;
+                backdrop-filter: blur(10px);
+                z-index: 99; /* Moins que le hamburger */
+            }
+
+            .nav-links.active {
+                right: 0; /* Déplace le menu dans la vue */
+                display: flex; /* Force l'affichage du menu */
+            } 
+        }       
+    </style>
+</head>
+<body>
+    <header class="header">
+            
+        <nav class="nav-container">
+           
+          <b> <i><a href="page_accell.html" class="logo">FAKHAR</a></i></b>
+          <div class="menu-toggle" onclick="toggleMenu()">
+             <span> </span>
+             <span> </span>
+             <span> </span>
+           </div>
+
+        
+            <ul class="nav-links" id="navLinks">
+              <u style="color: #c19a6b;"><b> <li><a href="page_accell.html" style="color: #c19a6b;">Accueil</a></li></b></u>
+                <b><li><a href="boutique00.html">Boutique</a></li></b>
+                  <b><li><a href="galerie.html">Galerie</a></li></b>
+                  <b><li><a href="a_propose.html">À Propos</a></li></b>
+                  <b><li><a href="contact.html">Contact</a></li></b>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="accueil">
+        <div class="hero-background">
+            <img src="https://images.unsplash.com/photo-1687191883740-869382375bd6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBjZXJhbWljJTIwbWluaW1hbHxlbnwxfHx8fDE3NjIzNzc2OTF8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Céramique de luxe">
+        </div>
+
+        <div class="gold-accent"></div>
+
+        <div class="hero-content">
+            <div class="content-wrapper">
+                <div class="collection-badge">
+                    <p>Collection 2025/2026</p>
+                </div>
+
+                <h1 class="hero-title">
+                    L'Art de<br>
+                    <span class="italic">l'Excellence</span>
+                </h1>
+
+                <p class="hero-description">
+                    Des pièces d'exception façonnées à la main, où chaque création incarne
+                    la perfection du geste ancestral et la sophistication contemporaine.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="boutique00.html" class="btn btn-primary">
+                        Découvrir la Collection
+                    </a>
+                    <a href="contact.html" class="btn btn-secondary">
+                        Notre Atelier
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <svg class="scroll-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>FAKHAR</h3>
+                    <p>
+                        L'excellence artisanale au service du luxe contemporain.
+                        Chaque pièce est une œuvre unique créée avec passion.
+                    </p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="page_accell.html">Accueil</a></li>
+                        <li><a href="boutique00.html">Boutique</a></li>
+                        <li><a href="galerie.html">Galerie</a></li>
+                        <li><a href="a_propose.html">À Propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="mailto:contact@FAKHAR.ma">contact@FAKHAR.ma</a></li>
+                        <li><a href="tel:+212631859287">+212 631859287</a></li>
+                        <li>Avenue Achjar<br>40000 MARRAKECH</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Poterie Luxe. Tous droits réservés.</p>
+            </div>
+        </div>
+
+    </footer>
+</body>
+<script>
+    function addToCart(productName, price) {
+            const button = event.target;
+            button.innerHTML = '✓ Ajouté !';
+            button.style.background = '#4CAF50';
+            
+            setTimeout(() => {
+                button.innerHTML = 'Ajouter au panier';
+                button.style.background = '';
+            }, 2000);
+            
+            alert(`✓ "${productName}" ajouté au panier!\nPrix: ${price} €`);
+        }
+
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+</script>
+</html>

@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAKHAR - boutique00</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4e4d4d 0%, #302e2e 50%, #5b5b5b 80%, #323232 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        header {
+             background: 0.8 transparent;
+            backdrop-filter: blur(15px);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+           
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            letter-spacing: 0.2em;
+            color: #c19a6b;
+            text-decoration: none;
+            font-weight: 900;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #c19a6b;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #c19a6b;
+        }
+
+        section {
+            padding: 120px 20px 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .test77 {
+            font-size: 3rem;
+            margin-bottom: 60px;
+            text-align: center;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: #c19a6b;
+            text-transform: uppercase;
+            animation: fadeInDown 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(193, 154, 107, 0.4);
+            padding: 25px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(193, 154, 107, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .product-card:hover::before {
+            left: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 40px rgba(193, 154, 107, 0.4);
+            border-color: #c19a6b;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, rgba(193, 154, 107, 0.3), rgba(193, 154, 107, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: #c19a6b;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+        }
+
+        .product-info p {
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 20px;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            color: #c19a6b;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .add-to-cart {
+            background: #c19a6b;
+            color: #1a1a1a;
+            border: 2px solid #c19a6b;
+            padding: 12px 25px;
+            width: 100%;
+            cursor: pointer;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-weight: 600;
+            border-radius: 4px;
+        }
+
+        .add-to-cart:hover {
+            background: transparent;
+            color: #c19a6b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(193, 154, 107, 0.3);
+        }
+
+        .add-to-cart:active {
+            transform: translateY(0);
+        }
+
+        footer {
+              background: 0.8 transparent;
+            backdrop-filter: blur(15px);
+            padding: 40px 20px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            border-top: 1px solid rgba(193, 154, 107, 0.3);
+              box-shadow: 0 4px 20px rgba(1, 0, 0, 0.3);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content p {
+            font-size: 0.95rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* Menu burger pour mobile */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #c19a6b;
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                  background: transparent;
+               
+                padding: 30px;
+                gap: 25px;
+                transition: right 0.3s ease;
+                backdrop-filter: blur(10px);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .test77 {
+                font-size: 2rem;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-card {
+                padding: 20px;
+            }
+
+            .product-image {
+                height: 220px;
+            }
+
+            .test77 {
+                font-size: 1.6rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo"><b><i>FAKHAR</i></b></a>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html"><i><b>ACCUEIL</b></i></a></li>
+                <li><a href="boutique00.html" style="color: #c19a6b;"><i><b><u>BOUTIQUE</u></b></i></a></li>
+                <li><a href="galerie.html"><i><b>GALERIE</b></i></a></li>
+                <li><a href="a_propose.html"><i><b>À PROPOS</b></i></a></li>
+                <li><a href="contact.html"><i><b>CONTACT</b></i></a></li>
+            </ul>
+        </nav>
+    </header>
+
+   <section>
+    <h1 class="test77"><b>Notre Boutique</b></h1>
+    <div class="products-grid">
+
+        <!-- PRODUIT 1 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="tall ceramic cccc.webp" alt="Pot décoratif">
+            </div>
+            <div class="product-info">
+                <h3> Pot Décoratif Moderne</h3>
+                <p class="product-description">Design contemporain et finitions inspirées des poteries traditionnelles.</p>
+                <div class="product-details">
+                    <p><strong>✨ Caractéristiques :</strong></p>
+                    <p>• Peinture naturelle artisanale</p>
+                    <p>• Texture brute élégante</p>
+                </div>
+                <div class="price">320 €</div>
+                <button class="add-to-cart" onclick="addToCart('Pot Décoratif Moderne', 320)">Ajouter au panier</button>
+            </div>
+        </div>
+        
+        <!-- PRODUIT 2 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="jarrre.jpg" alt="Jarre de conservation">
+            </div>
+            <div class="product-info">
+                <h3> Jarre de Conservation Artisanale</h3>
+                <p class="product-description">Jarre robuste idéale pour conserver aliments et épices.</p>
+                <div class="product-details">
+                    <p><strong>✨ Caractéristiques :</strong></p>
+                    <p>• Finition terre cuite naturelle</p>
+                    <p>• Joint hermétique traditionnel</p>
+                </div>
+                <div class="price">380 €</div>
+                <button class="add-to-cart" onclick="addToCart('Jarre Artisanale', 380)">Ajouter au panier</button>
+            </div>
+        </div>
+        
+        <!-- PRODUIT 3 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="$_12.jpeg" alt="Assiette Traditionnelle">
+            </div>
+            <div class="product-info">
+                <h3> Assiette Traditionnelle Bleue</h3>
+                <p class="product-description">Magnifique assiette au style artisanal marocain.</p>
+                <div class="product-details">
+                    <p><strong>✨ Caractéristiques :</strong></p>
+                    <p>• Email bleu brillant</p>
+                    <p>• Motifs traditionnels Safi</p>
+                </div>
+                <div class="price">549 €</div>
+                <button class="add-to-cart" onclick="addToCart('Assiette Traditionnelle Bleue', 549)">Ajouter au panier</button>
+            </div>
+        </div>
+        <!-- PRODUIT 4 -->
+          <div class="product-card">
+            <div class="product-image">
+                <img src="H0134-L100878475.jpg" alt="Vase Premium Fès">
+            </div>
+            <div class="product-info">
+                <h3> Vase Premium de Fès</h3>
+                <p class="product-description">Pièce d'exception pour collectionneurs.</p>
+                <div class="product-details">
+                    <p><strong>✨ Caractéristiques :</strong></p>
+                    <p>• Argile pure de Fès</p>
+                    <p>• Motifs géométriques rares</p>
+                </div>
+                <div class="price">809 €</div>
+                <button class="add-to-cart" onclick="addToCart('Vase Premium Fès', 809)">Ajouter au panier</button>
+            </div>
+        </div>
+       
+
+        <!-- PRODUIT 5 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="petite-theiere-egoiste-vintage_imgx1200_2143.jpg" alt="Théière Traditionnelle">
+            </div>
+            <div class="product-info">
+                <h3> Théière Traditionnelle Marocaine</h3>
+                <p class="product-description">Élégance intemporelle pour servir un vrai thé marocain.</p>
+                <div class="product-details">
+                    <p><strong>✨ Caractéristiques :</strong></p>
+                    <p>• Métal ciselé artisanalement</p>
+                    <p>• Poignée résistante à la chaleur</p>
+                </div>
+                <div class="price">159 €</div>
+                <button class="add-to-cart" onclick="addToCart('Théière Traditionnelle Marocaine', 159)">Ajouter au panier</button>
+            </div>
+        </div>
+
+        <!-- PRODUIT 6 -->
+    <div class="product-card">
+    <div class="product-image">
+        <img src="lampe-ceramique-ajouree.webp" alt="Lampe Poterie Ajournée">
+    </div>
+    <div class="product-info">
+        <h3>✨ Lampe en Poterie Ajournée</h3>
+        <p>Lumière douce grâce à un travail minutieux de découpe artisanale.</p>
+        <p><strong>✨ Caractéristiques :</strong><br>
+        • Argile ajourée à la main<br>
+        • Effet lumineux chaleureux<br>
+        • Idéale pour salon & chambre</p>
+        <div class="price">699 €</div>
+        <button class="add-to-cart" onclick="addToCart('Lampe Ajournée', 699)">Ajouter au panier</button>
+    </div>
+</div>
+
+
+        <!-- PRODUIT 7 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="900x1200.jpg" alt="Bol Tamegroute">
+            </div>
+            <div class="product-info">
+                <h3> Bol Vert Tamegroute</h3>
+                <p class="product-description">Authentique création en glaçure verte issue du désert.</p>
+                <div class="product-details">
+                    <p><strong>✨ Caractéristiques :</strong></p>
+                    <p>• Couleur unique grâce aux fours ancestraux</p>
+                    <p>• Pièce rare aux imperfections naturelles</p>
+                </div>
+                <div class="price">969 €</div>
+                <button class="add-to-cart" onclick="addToCart('Bol Tamegroute', 969)">Ajouter au panier</button>
+            </div>
+        </div>
+
+        <!-- PRODUIT 8 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="taaaajin.webp" alt="Tajine Premium">
+            </div>
+            <div class="product-info">
+                <h3> Tajine Céramique Premium</h3>
+                <p class="product-description">Tajine conique pour cuisson savoureuse et authentique.</p>
+                <div class="product-details">
+                    <p><strong>✨ Caractéristiques :</strong></p>
+                    <p>• Argile rouge de Safi</p>
+                    <p>• Couvercle conique traditionnel</p>
+                </div>
+                <div class="price">569 €</div>
+                <button class="add-to-cart" onclick="addToCart('Tajine Premium', 569)">Ajouter au panier</button>
+            </div>
+        </div>
+
+        <!-- PRODUIT 9 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="vasssss.jpg" alt="Vase Fès">
+            </div>
+            <div class="product-info">
+                <h3> Vase Traditionnel de Fès</h3>
+                <p class="product-description">Motifs floraux peints entièrement à la main.</p>
+                <div class="product-details">
+                    <p><strong>✨ Caractéristiques :</strong></p>
+                    <p>• Email transparent brillant</p>
+                    <p>• Design authentique fassi</p>
+                </div>
+                <div class="price">569 €</div>
+                <button class="add-to-cart" onclick="addToCart('Vase Fès', 569)">Ajouter au panier</button>
+            </div>
+        </div>
+
+        <!-- PRODUIT 10 -->
+       
+         <div class="product-card">
+            <div class="product-image">
+                <img src="hhhhjjjjj.avif" alt="Vase Ancestral">
+            </div>
+            <div class="product-info">
+                <h3> Vase Ancestral Amazigh</h3>
+                <p class="product-description">Pièce d'art berbère façonnée à la main avec des motifs traditionnels.</p>
+                <div class="product-details">
+                    <p><strong>✨ Caractéristiques :</strong></p>
+                    <p>• Argile artisanale séchée au soleil</p>
+                    <p>• Motifs géométriques gravés à la main</p>
+                </div>
+                <div class="price">399 €</div>
+                <button class="add-to-cart" onclick="addToCart('Vase Ancestral Amazigh', 399)">Ajouter au panier</button>
+            </div>
+        </div>
+
+            <!-- ======== NOUVEAUX 5 PRODUITS ======== -->
+
+<div class="product-card">
+    <div class="product-image">
+        <img src="kjt8.avif" alt="Coupe Traditionnelle Zellige">
+    </div>
+    <div class="product-info">
+        <h3> Coupe Traditionnelle Zellige</h3>
+        <p>Inspirée des mosaïques marocaines, entièrement peinte à la main.</p>
+        <p><strong>✨ Caractéristiques :</strong><br>
+        • Motifs géométriques Zellige<br>
+        • Finition brillante<br>
+        • Pièce décorative ou utilitaire</p>
+        <div class="price">249 €</div>
+        <button class="add-to-cart" onclick="addToCart('Coupe Zellige', 249)">Ajouter au panier</button>
+    </div>
+</div>
+
+    <div class="product-card">
+            <div class="product-image">
+                <img src="tagblru.webp" alt="Tajine">
+            </div>
+            <div class="product-info">
+                <h3> Plat à Tajine Bleu Profond</h3>
+                <p class="product-description">Tajine en céramique avec couleur bleu profond et motifs orientaux.</p>
+                <div class="product-details">
+                    <p><strong>✨ Caractéristiques :</strong></p>
+                    <p>• Céramique cuite à haute température</p>
+                    <p>• Parfait pour cuisson lente et homogène</p>
+                </div>
+                <div class="price">539 €</div>
+                <button class="add-to-cart" onclick="addToCart('Tajine Bleu Profond', 539)">Ajouter au panier</button>
+            </div>
+        </div>
+
+<div class="product-card">
+    <div class="product-image">
+        <img src="tag3.jpeg" alt="Tajine Design Noir Mat">
+    </div>
+    <div class="product-info">
+        <h3> Tajine Noir Mat Édition Luxe</h3>
+        <p>Un tajine moderne conçu pour la cuisson lente et intense.</p>
+        <p><strong>✨ Caractéristiques :</strong><br>
+        • Finition noire mate premium<br>
+        • Compatible gaz & induction<br>
+        • Cuisson douce sans brûler</p>
+        <div class="price">629 €</div>
+        <button class="add-to-cart" onclick="addToCart('Tajine Luxe', 629)">Ajouter au panier</button>
+    </div>
+</div>
+
+<div class="product-card">
+    <div class="product-image">
+        <img src="images (sah7ari.jpeg" alt="Vase Tribal Sahara">
+    </div>
+    <div class="product-info">
+        <h3> Vase Tribal du Sahara</h3>
+        <p>Motifs traditionnels inspirés des tribus nomades.</p>
+        <p><strong>✨ Caractéristiques :</strong><br>
+        • Peint à la main<br>
+        • Texture sable brute<br>
+        • Pièce rare pour collection</p>
+        <div class="price">459 €</div>
+        <button class="add-to-cart" onclick="addToCart('Vase Tribal', 459)">Ajouter au panier</button>
+    </div>
+</div>
+
+<div class="product-card">
+    <div class="product-image">
+        <img src="fes morocan.jpeg" alt="Assiette Bleue Fès Royale">
+    </div>
+    <div class="product-info">
+        <h3> Assiette Royale de Fès</h3>
+        <p>La célèbre teinte bleu cobalt de Fès avec motifs raffinés.</p>
+        <p><strong>✨ Caractéristiques :</strong><br>
+        • Email de Fès authentique<br>
+        • Motifs floraux traditionnels<br>
+        • Résistante & raffinée</p>
+        <div class="price">389 €</div>
+        <button class="add-to-cart" onclick="addToCart('Assiette Fès Royale', 389)">Ajouter au panier</button>
+    </div>
+</div>
+
+<!-- ======== FIN NOUVEAUX PRODUITS ======== -->
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 FAKHAR - L'Art de la Poterie Artisanale</p>
+        </div>
+    </footer>
+    
+    <script>
+        function addToCart(productName, price) {
+            const button = event.target;
+            button.innerHTML = '✓ Ajouté !';
+            button.style.background = '#4CAF50';
+            
+            setTimeout(() => {
+                button.innerHTML = 'Ajouter au panier';
+                button.style.background = '';
+            }, 2000);
+            
+            alert(`✓ "${productName}" ajouté au panier!\nPrix: ${price} €`);
+        }
+
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
